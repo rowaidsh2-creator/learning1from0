@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -41,6 +42,22 @@ public class PerfumeAdapter extends RecyclerView.Adapter<PerfumeAdapter.PerfumeV
         holder.textBrand.setText(perfume.getBrand());
         holder.textPrice.setText("$" + perfume.getPrice());
         holder.textRating.setText("⭐ " + perfume.getRating());
+        holder.imageIcon.setImageResource(perfume.getImageResId());
+        holder.textQuantity.setText("الكمية: " + perfume.getQuantity());
+
+        // التحكم بالزيادة (+)
+        holder.btnPlus.setOnClickListener(v -> {
+            perfume.setQuantity(perfume.getQuantity() + 1);
+            holder.textQuantity.setText("الكمية: " + perfume.getQuantity());
+        });
+
+        // التحكم بالنقصان (-)
+        holder.btnMinus.setOnClickListener(v -> {
+            if (perfume.getQuantity() > 1) {
+                perfume.setQuantity(perfume.getQuantity() - 1);
+                holder.textQuantity.setText("الكمية: " + perfume.getQuantity());
+            }
+        });
 
         // عند الضغط على زر "المزيد من المعلومات"
         holder.btnMoreInfo.setOnClickListener(v -> {
@@ -50,6 +67,8 @@ public class PerfumeAdapter extends RecyclerView.Adapter<PerfumeAdapter.PerfumeV
             intent.putExtra("perfume_price", perfume.getPrice());
             intent.putExtra("perfume_rating", perfume.getRating());
             intent.putExtra("perfume_description", perfume.getDescription());
+            intent.putExtra("perfume_image", perfume.getImageResId());
+            intent.putExtra("perfume_quantity", perfume.getQuantity());
             v.getContext().startActivity(intent);
         });
     }
@@ -62,8 +81,9 @@ public class PerfumeAdapter extends RecyclerView.Adapter<PerfumeAdapter.PerfumeV
 
     // صنف الحامل (ViewHolder) الذي يمسك عناصر الكرت الواحد
     public static class PerfumeViewHolder extends RecyclerView.ViewHolder {
-        TextView textName, textBrand, textPrice, textRating;
-        Button btnMoreInfo;
+        TextView textName, textBrand, textPrice, textRating, textQuantity;
+        ImageView imageIcon;
+        Button btnMoreInfo, btnPlus, btnMinus;
 
         public PerfumeViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -71,7 +91,11 @@ public class PerfumeAdapter extends RecyclerView.Adapter<PerfumeAdapter.PerfumeV
             textBrand = itemView.findViewById(R.id.textItemBrand);
             textPrice = itemView.findViewById(R.id.textItemPrice);
             textRating = itemView.findViewById(R.id.textItemRating);
+            textQuantity = itemView.findViewById(R.id.textItemQuantity);
+            imageIcon = itemView.findViewById(R.id.imageItemIcon);
             btnMoreInfo = itemView.findViewById(R.id.btnMoreInfo);
+            btnPlus = itemView.findViewById(R.id.btnItemPlus);
+            btnMinus = itemView.findViewById(R.id.btnItemMinus);
         }
     }
 }

@@ -1,9 +1,11 @@
 package com.example.learningfrom0;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +18,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 public class CartActivity extends AppCompatActivity {
+
+    private TextView textEmptyCart;
+    private RecyclerView recyclerViewCart;
+    private Button btnCheckoutCart;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,18 +36,42 @@ public class CartActivity extends AppCompatActivity {
         });
 
         // 1. ربط العناصر
-        TextView textEmptyCart = findViewById(R.id.textEmptyCart);
-        RecyclerView recyclerViewCart = findViewById(R.id.recyclerViewCart);
+        textEmptyCart = findViewById(R.id.textEmptyCart);
+        recyclerViewCart = findViewById(R.id.recyclerViewCart);
+        btnCheckoutCart = findViewById(R.id.btnCheckoutCart);
 
-        // 2. الحصول على قائمة العطور في السلة
+        // 2. زر العودة
+        Button btnBackFromCart = findViewById(R.id.btnBackFromCart);
+        btnBackFromCart.setOnClickListener(v -> finish());
+
+        // 3. زر الدفع (Checkout)
+        btnCheckoutCart.setOnClickListener(v -> {
+            List<Perfume> cartList = CartManager.getInstance().getCartList();
+            if (cartList.isEmpty()) {
+                Toast.makeText(this, "سلتك فارغة حالياً! أضف بعض العطور أولاً.", Toast.LENGTH_SHORT).show();
+            } else {
+                Intent intent = new Intent(CartActivity.this, CheckoutActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // تحديث القائمة في كل مرة تفتح فيها شاشة السلة
+        refreshCartUI();
+    }
+
+    private void refreshCartUI() {
         List<Perfume> cartList = CartManager.getInstance().getCartList();
 
         if (cartList.isEmpty()) {
-            // إذا كانت السلة فارغة: نُظهر نص "سلتك فارغة" ونخفي القائمة
+            // إذا كانت السلة فارغة
             textEmptyCart.setVisibility(View.VISIBLE);
             recyclerViewCart.setVisibility(View.GONE);
         } else {
-            // إذا كان فيها عطور: نخفي نص "فارغة" ونُظهر القائمة!
+            // إذا كان فيها عطور
             textEmptyCart.setVisibility(View.GONE);
             recyclerViewCart.setVisibility(View.VISIBLE);
 
@@ -49,9 +79,5 @@ public class CartActivity extends AppCompatActivity {
             PerfumeAdapter adapter = new PerfumeAdapter(cartList);
             recyclerViewCart.setAdapter(adapter);
         }
-
-        // 3. زر العودة
-        Button btnBackFromCart = findViewById(R.id.btnBackFromCart);
-        btnBackFromCart.setOnClickListener(v -> finish());
     }
 }

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/img"
+    tools:context=".AdminActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/adminLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <!-- عنوان لوحة التحكم -->
+        <TextView
+            android:id="@+id/textAdminTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="لوحة التحكم - إضافة عطر 👑"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="20dp" />
+
+        <!-- معاينة صورة العطر المختارة -->
+        <ImageView
+            android:id="@+id/imageAdminPerfumePreview"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/perfume_aura"
+            android:contentDescription="معاينة الصورة"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textAdminTitle"
+            android:layout_marginTop="16dp" />
+
+        <!-- زر اختيار صورة العطر من الهاتف -->
+        <Button
+            android:id="@+id/btnAdminSelectImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="اختيار صورة العطر من المعرض 🖼️"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imageAdminPerfumePreview" />
+
+        <!-- اسم العطر -->
+        <EditText
+            android:id="@+id/etAdminPerfumeName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="اسم العطر الجديد"
+            android:inputType="text"
+            android:padding="14dp"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnAdminSelectImage" />
+
+        <!-- الماركة -->
+        <EditText
+            android:id="@+id/etAdminPerfumeBrand"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="اسم الماركة (مثل Dior أو Aura)"
+            android:inputType="text"
+            android:padding="14dp"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginTop="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etAdminPerfumeName" />
+
+        <!-- السعر -->
+        <EditText
+            android:id="@+id/etAdminPerfumePrice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="السعر بالدولار (مثل 120)"
+            android:inputType="numberDecimal"
+            android:padding="14dp"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginTop="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etAdminPerfumeBrand" />
+
+        <!-- التقييم -->
+        <EditText
+            android:id="@+id/etAdminPerfumeRating"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="التقييم من 5 (مثل 4.8)"
+            android:inputType="numberDecimal"
+            android:padding="14dp"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginTop="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etAdminPerfumePrice" />
+
+        <!-- وصف العطر ومكوناته -->
+        <EditText
+            android:id="@+id/etAdminPerfumeDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="وصف ومكونات العطر..."
+            android:inputType="textMultiLine"
+            android:lines="3"
+            android:padding="14dp"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginTop="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etAdminPerfumeRating" />
+
+        <!-- أزرار الإضافة والرجوع -->
+        <LinearLayout
+            android:id="@+id/bottomAdminButtons"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etAdminPerfumeDescription">
+
+            <!-- زر الرجوع -->
+            <Button
+                android:id="@+id/btnAdminBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="الرجوع ⬅️"
+                android:layout_marginEnd="16dp" />
+
+            <!-- زر إضافة العطر -->
+            <Button
+                android:id="@+id/btnAddPerfumeAdmin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="إضافة العطر للمتجر ✨" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

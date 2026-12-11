@@ -5,66 +5,49 @@
     android:id="@+id/welcomeLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
     tools:context=".WelcomeActivity">
 
-    <!-- عنوان الترحيب الرئيسي -->
-    <TextView
-        android:id="@+id/textWelcomeTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="مرحباً بك في Aura 🌸"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/black"
-        app:layout_constraintBottom_toTopOf="@id/textWelcomeSubtitle"
+    <!-- الطبقة الأولى: صورة الخلفية الكلية (img.png) -->
+    <ImageView
+        android:id="@+id/imageWelcomeBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img"
+        android:contentDescription="خلفية الشاشة الترحيبية"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- وصف فرعي جميل -->
-    <TextView
-        android:id="@+id/textWelcomeSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="اكتشف أفخم العطور والماركات العالمية"
-        android:textSize="16sp"
-        android:textColor="@android:color/darker_gray"
-        android:layout_marginTop="12dp"
+    <!-- الطبقة الثانية: صورة اللوجو الجديدة (welcome_logo.png) في المنتصف -->
+    <ImageView
+        android:id="@+id/imageWelcomeLogoCenter"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/welcome_logo"
+        android:contentDescription="شعار المتجر"
         app:layout_constraintBottom_toTopOf="@id/btnEnterStore"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textWelcomeTitle" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- زر الدخول إلى الشاشة الثانية (المتجر) -->
+    <!-- الطبقة الثالثة: زر دخول المتجر -->
     <Button
         android:id="@+id/btnEnterStore"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="دخول المتجر ➔"
-        android:textSize="18sp"
-        android:paddingStart="32dp"
-        android:paddingEnd="32dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp"
-        android:layout_marginTop="36dp"
-        app:layout_constraintBottom_toTopOf="@id/btncartenter"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textWelcomeSubtitle" />
-
-    <!-- زر السلة (btncartenter) -->
-    <Button
-        android:id="@+id/btncartenter"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="سلة المشتريات 🛒"
-        android:textSize="16sp"
-        android:layout_marginTop="16dp"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:paddingStart="40dp"
+        android:paddingEnd="40dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:layout_marginBottom="48dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnEnterStore" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

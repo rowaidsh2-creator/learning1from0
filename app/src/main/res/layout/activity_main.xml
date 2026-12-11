@@ -5,8 +5,20 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
     tools:context=".MainActivity">
+
+    <!-- صورة الخلفية الموحدة للمتجر (img.png) -->
+    <ImageView
+        android:id="@+id/imageMainBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img"
+        android:contentDescription="خلفية المتجر"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- عنوان التطبيق -->
     <TextView
@@ -20,7 +32,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="24dp" />
 
     <!-- قائمة العطور الساحبة (RecyclerView) -->
     <androidx.recyclerview.widget.RecyclerView
@@ -29,20 +41,53 @@
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@id/btnReturnToHome"
+        android:padding="8dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomButtonsLayoutMain"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textTitle"
         tools:listitem="@layout/item_perfume" />
 
-    <!-- زر الرجوع للرئيسية -->
-    <Button
-        android:id="@+id/btnReturnToHome"
+    <!-- زر الأدمن المميز (+) لإضافة عطور جديدة (يظهر فقط للأدمن صاحب الحساب rowaidsh2@gmail.com) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddPerfumeAdmin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="الرجوع للرئيسية ⬅️"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:contentDescription="إضافة عطر جديد"
+        android:src="@android:drawable/ic_input_add"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomButtonsLayoutMain"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- شريط الأزرار في الأسفل -->
+    <LinearLayout
+        android:id="@+id/bottomButtonsLayoutMain"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- زر الرجوع للرئيسية -->
+        <Button
+            android:id="@+id/btnReturnToHome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="الرجوع ⬅️"
+            android:layout_marginEnd="12dp" />
+
+        <!-- زر سلة المشتريات -->
+        <Button
+            android:id="@+id/btnGoToCart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="سلة المشتريات 🛒" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

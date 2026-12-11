@@ -40,15 +40,5 @@ public class WelcomeActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
-        // 5. ربط زر سلة المشتريات (btncartenter) والانتقال لشاشة السلة CartActivity
-        Button btncartenter = findViewById(R.id.btncartenter);
-        btncartenter.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(WelcomeActivity.this, CartActivity.class);
-                startActivity(intent);
-            }
-        });
     }
 }

@@ -5,8 +5,20 @@
     android:id="@+id/cartLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
     tools:context=".CartActivity">
+
+    <!-- صورة الخلفية الموحدة لصفحة السلة (img.png) -->
+    <ImageView
+        android:id="@+id/imageCartBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img"
+        android:contentDescription="خلفية السلة"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- عنوان شاشة السلة -->
     <TextView
@@ -20,7 +32,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="24dp" />
 
     <!-- قائمة عطور السلة -->
     <androidx.recyclerview.widget.RecyclerView
@@ -29,7 +41,8 @@
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@id/btnBackFromCart"
+        android:padding="8dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomButtonsLayoutCart"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textCartTitle"
@@ -42,20 +55,40 @@
         android:layout_height="wrap_content"
         android:text="سلتك فارغة حالياً! اضف بعض العطور 🌸"
         android:textSize="16sp"
-        android:textColor="@android:color/darker_gray"
-        app:layout_constraintBottom_toTopOf="@id/btnBackFromCart"
+        android:textColor="@android:color/black"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/bottomButtonsLayoutCart"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textCartTitle" />
 
-    <!-- زر العودة -->
-    <Button
-        android:id="@+id/btnBackFromCart"
-        android:layout_width="wrap_content"
+    <!-- شريط الأزرار في الأسفل -->
+    <LinearLayout
+        android:id="@+id/bottomButtonsLayoutCart"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="الرجوع ⬅️"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- زر الرجوع -->
+        <Button
+            android:id="@+id/btnBackFromCart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="الرجوع ⬅️"
+            android:layout_marginEnd="12dp" />
+
+        <!-- زر الدفع Checkout -->
+        <Button
+            android:id="@+id/btnCheckoutCart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="الدفع (Checkout) 💳" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

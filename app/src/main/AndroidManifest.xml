@@ -11,15 +11,21 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.LearningFrom0">
-        <!-- شاشة الترحيب (تفتح أولاً عند تشغيل التطبيق) -->
+        <!-- شاشة تسجيل الدخول وإنشاء الحساب (تفتح أولاً عند تشغيل التطبيق) -->
         <activity
-            android:name=".WelcomeActivity"
-            android:exported="true">
+            android:name=".AuthActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- شاشة الترحيب (تفتح بعد تسجيل الدخول) -->
+        <activity
+            android:name=".WelcomeActivity"
+            android:exported="false" />
 
         <!-- شاشة المتجر (تفتح بعد الضغط على الزر) -->
         <activity
@@ -35,6 +41,16 @@
         <!-- شاشة تفاصيل العطر -->
         <activity
             android:name=".PerfumeInfo"
+            android:exported="false" />
+
+        <!-- شاشة لوحة تحكم الأدمن (إضافة عطر جديد) -->
+        <activity
+            android:name=".AdminActivity"
+            android:exported="false" />
+
+        <!-- شاشة إتمام الطلب والدفع -->
+        <activity
+            android:name=".CheckoutActivity"
             android:exported="false" />
     </application>
 

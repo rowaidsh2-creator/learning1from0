@@ -21,7 +21,30 @@ public class CartManager {
 
     // إضافة عطر للسلة
     public void addToCart(Perfume perfume) {
-        cartList.add(perfume);
+        if (!isInCart(perfume)) {
+            cartList.add(perfume);
+        }
+    }
+
+    // إزالة عطر من السلة
+    public void removeFromCart(Perfume perfume) {
+        for (int i = 0; i < cartList.size(); i++) {
+            if (cartList.get(i).getName().equals(perfume.getName())) {
+                cartList.remove(i);
+                break;
+            }
+        }
+    }
+
+    // فحص هل العطر موجود في السلة حالياً أم لا
+    public boolean isInCart(Perfume perfume) {
+        if (perfume == null) return false;
+        for (Perfume p : cartList) {
+            if (p.getName().equals(perfume.getName())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // الحصول على قائمة عطور السلة

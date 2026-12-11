@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class PerfumeInfo extends AppCompatActivity {
 
     private Perfume currentPerfume;
+    private Button btnAddToCart;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,36 +37,60 @@ public class PerfumeInfo extends AppCompatActivity {
         TextView textPrice = findViewById(R.id.textPerfumeDetailPrice);
         TextView textRating = findViewById(R.id.textPerfumeDetailRating);
         TextView textDescription = findViewById(R.id.textPerfumeDetailDescription);
-        Button btnAddToCart = findViewById(R.id.btnDetailAddToCart);
+        btnAddToCart = findViewById(R.id.btnDetailAddToCart);
         Button btnBack = findViewById(R.id.btnDetailBack);
 
-        // 2. استلام معلومات العطر القادم من الـ Intent
+        // 2. استلام معلومات العطر والصورة القادمة من الـ Intent
         Intent intent = getIntent();
         String name = intent.getStringExtra("perfume_name");
         String brand = intent.getStringExtra("perfume_brand");
         double price = intent.getDoubleExtra("perfume_price", 0.0);
         double rating = intent.getDoubleExtra("perfume_rating", 0.0);
         String description = intent.getStringExtra("perfume_description");
+        int imageResId = intent.getIntExtra("perfume_image", R.drawable.perfume_aura);
 
         // إنشاء كائن العطر الحالي
-        currentPerfume = new Perfume(name, brand, price, description, rating);
+        currentPerfume = new Perfume(name, brand, price, description, rating, imageResId);
 
-        // 3. عرض البيانات في العناصر على الشاشة
+        // 3. عرض البيانات والصورة في العناصر على الشاشة
         textName.setText(name);
         textBrand.setText("الماركة: " + brand);
         textPrice.setText("$" + price);
         textRating.setText("⭐ " + rating);
+        imageDetail.setImageResource(imageResId);
+
         if (description != null && !description.isEmpty()) {
             textDescription.setText(description);
         }
 
-        // 4. تفعيل زر "أضف للسلة"
+        // 4. تحديث حالة الزر (أضف للسلة أم إزالة من السلة)
+        updateCartButtonState();
+
+        // 5. عند الكبس على الزر (إضافة أو إزالة ديناميكية)
         btnAddToCart.setOnClickListener(v -> {
-            CartManager.getInstance().addToCart(currentPerfume);
-            Toast.makeText(v.getContext(), "تمت إضافة " + currentPerfume.getName() + " إلى سلتك! 🛒", Toast.LENGTH_SHORT).show();
+            if (CartManager.getInstance().isInCart(currentPerfume)) {
+                // إزالة من السلة
+                CartManager.getInstance().removeFromCart(currentPerfume);
+                Toast.makeText(v.getContext(), "تمت إزالة " + currentPerfume.getName() + " من سلتك!", Toast.LENGTH_SHORT).show();
+            } else {
+                // إضافة للسلة
+                CartManager.getInstance().addToCart(currentPerfume);
+                Toast.makeText(v.getContext(), "تمت إضافة " + currentPerfume.getName() + " إلى سلتك! 🛒", Toast.LENGTH_SHORT).show();
+            }
+            // تحديث نص الزر فوراً بعد الكبس
+            updateCartButtonState();
         });
 
-        // 5. تفعيل زر "الرجوع"
+        // 6. تفعيل زر "الرجوع"
         btnBack.setOnClickListener(v -> finish());
+    }
+
+    // دالة لتحديث شكل ونص الزر بناءً على هل العطر في السلة أم لا
+    private void updateCartButtonState() {
+        if (CartManager.getInstance().isInCart(currentPerfume)) {
+            btnAddToCart.setText("إزالة من السلة 🗑️");
+        } else {
+            btnAddToCart.setText("أضف للسلة 🛒");
+        }
     }
 }

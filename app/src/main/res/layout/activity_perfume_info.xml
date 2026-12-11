@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
+    android:background="@drawable/img"
     tools:context=".PerfumeInfo">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -46,7 +47,8 @@
             android:layout_height="wrap_content"
             android:text="الماركة العالمية"
             android:textSize="16sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="@android:color/black"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/textPerfumeDetailName"
@@ -78,7 +80,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="⭐ 0.0"
-                android:textSize="18sp" />
+                android:textSize="18sp"
+                android:textColor="@android:color/black"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- المكونات ووصف العطر -->
@@ -126,7 +130,7 @@
             android:layout_height="wrap_content"
             android:text="• 'عطر ثباته عالي وريحة فخمة جداً!' - أحمد\n• 'أنصح فيه لجميع المناسبات' - سارة"
             android:textSize="14sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="@android:color/black"
             android:lineSpacingExtra="4dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
